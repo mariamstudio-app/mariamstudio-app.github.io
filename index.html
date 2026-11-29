@@ -444,6 +444,7 @@ render=function(){render7();if(/^cs:sx_/.test(ui.tab)){var b=document.querySelec
 window.render=function(){render()};
 vHome=function(){var h=vHome7(),i=h.indexOf('<div class="gt">');return i<0?h:h.slice(0,i)+plCard()+h.slice(i)};
 A.tdone=function(p){var t=find('tasks',p),was=isDone(t);tdone7(p);try{var now=isDone(t),a=g('ach',{}),k=today();if(now!==was){a[k]=a[k]||{tasks:0};a[k].tasks=Math.max(0,(a[k].tasks||0)+(now?1:-1));st('ach',a)}}catch(x){}};
+try{render()}catch(x){}
 })();
 }catch(e){try{console.error('m7',e)}catch(_){}}
 
