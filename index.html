@@ -664,9 +664,9 @@ var rlTs=function(){var c=g('tsb',0);return '<div class="card"><h3>السبحة<
 window.rlTsTap=function(){var c=g('tsb',0)+1;st('tsb',c);var s=document.getElementById('tss');document.getElementById('tsc').textContent=c;if(!s)return;s.style.transition='transform .25s ease';var m=c%RL_N;if(m===0){s.style.transform='translateX('+(RL_N*RL_SP)+'px)';setTimeout(function(){s.style.transition='none';s.style.transform='translateX(0px)'},280)}else s.style.transform='translateX('+(m*RL_SP)+'px)'};
 window.rlTsReset=function(){st('tsb',0);render()};
 /* mushaf text: same source files Sakan loads (static JSON, Tanzil text) */
-var RL_QR=null,RL_QERR=0;var RL_QB='https://mariamstudio-sakan-test.github.io/sakan-test/';
+var RL_QR=null,RL_QERR=0;var RL_QB='';
 var rlLoadQ=function(){if(RL_QR)return Promise.resolve(RL_QR);var a=[];for(var i=1;i<=7;i++)a.push(fetch(RL_QB+'q'+i+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}));return Promise.all(a).then(function(x){RL_QR={suras:[].concat.apply([],x.map(function(y){return y.suras}))};return RL_QR})};
-var RL_QN='<p class="note">نص القرآن من مشروع تنزيل (Tanzil Project)، النص العثماني الإصدار 1.1، رخصة CC BY 3.0، tanzil.net. النص من غير تعديل. لازم نت عشان يتحمّل.</p>';
+var RL_QN='<p class="note">نص القرآن من مشروع تنزيل (Tanzil Project)، النص العثماني الإصدار 1.1، رخصة CC BY 3.0، tanzil.net. النص من غير تعديل.</p>';
 window.rlQ=function(n){window._rqn=n;if(n)st('qres',{n:n});render();scrollTo(0,0)};
 var rlQv=function(){var n=window._rqn||0;
  setTimeout(function(){rlLoadQ().then(function(j){var b=document.getElementById('rqb');if(!b||(window._rqn||0)!==n)return;
