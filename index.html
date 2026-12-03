@@ -154,8 +154,9 @@ function calView(eve){var c=ui.calm,y=c.getFullYear(),m=c.getMonth(),first=new D
  for(var i=0;i<off;i++)h+='<div></div>';
  for(var d=1;d<=n;d++){var k=y+'-'+pad(m+1)+'-'+pad(d),cl='d'+(k===today()?' today':'')+(!eve&&evd[k]?' ev':'');
   if(eve){var st=S.cyc.starts.some(function(s){var x=diff(s,k);return x>=0&&x<S.cyc.per});if(st)cl+=' pr';else if(ci){var x=diff(ci.next,k);if(x>=0&&x<S.cyc.per)cl+=' pp';var o=diff(ci.ov,k);if(o>=-5&&o<=1&&diff(ci.last,k)>0)cl+=' fw'}}
-  h+='<div class="'+cl+'">'+d+'</div>'}
- return h+'</div>'+(eve?'':'<div class="row" style="margin-top:8px"><button class="sm" data-a="cv">عرض أسبوعي</button></div>')+'</div>'}
+  h+='<div class="'+cl+'"'+(eve?'':' data-a="cd" data-p="'+k+'"'+(ui.cday===k?' style="outline:2px solid var(--sky)"':''))+'>'+d+'</div>'}
+ var dayc='';if(!eve&&ui.cday){var tl=S.tasks.filter(function(t){return t.d===ui.cday}),el=S.events.filter(function(e){return e.d===ui.cday});dayc='<div class="card" style="--acc:var(--sky);margin-top:8px"><h3>'+ui.cday+'</h3>'+(el.map(function(e){return'<div class="item"><div class="t" data-a="edit" data-p="events|'+e.id+'"><b>'+esc(e.t)+'</b><span class="mut">'+esc(e.tm||'')+'</span></div></div>'}).join('')+tl.map(taskRow).join('')||'<div class="mut">مفيش مهام أو مواعيد في اليوم ده.</div>')+'</div>'}
+ return h+'</div>'+dayc+(eve?'':'<div class="row" style="margin-top:8px"><button class="sm" data-a="cv">عرض أسبوعي</button></div>')+'</div>'}
 function vSpirit(){var s=ui.sub.spirit,h=subs('spirit',[['rel','علاقتي بربنا'],['health','صحتي'],['eve','حواء']]);
  if(s==='rel')h+=vRel();if(s==='health')h+=vHealth();if(s==='eve')h+=vEve();return h}
 function vRel(){var c=ui.azk,set=azSet(c),a=S.az[today()]||{},dn=azDone(c),h='<div class="card"><h3>الأذكار</h3><div class="sub">'+[['mo','الصباح'],['ev','المساء'],['sl','النوم'],['pr','بعد الصلاة']].map(function(x){return'<button class="'+(ui.azk===x[0]?'on':'')+'" data-a="azk" data-p="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div><div class="mut">'+dn[0]+' من '+dn[1]+' مكتمل اليوم</div>'+bar(dn[1]?dn[0]/dn[1]*100:0);
@@ -213,7 +214,7 @@ tdone:function(p){var t=find('tasks',p),was=isDone(t);if(t.r==='daily'||t.r==='w
 cup:function(p){var t=today(),n=+p;S.water[t]=Math.max(S.water[t]||0,0);S.water[t]=(S.water[t]===n+1?n:n+1);if(S.water[t]>S.goal+4)S.water[t]=S.goal+4;save();render()},
 cupm:function(){var t=today();S.water[t]=Math.max(0,(S.water[t]||0)-1);save();render()},
 wgoal:function(){var v=prompt('هدف الأكواب اليومي',S.goal);if(v&&+v>0&&+v<=20){S.goal=+v;save();render()}},
-cv:function(){ui.wk=!ui.wk;render()},cw:function(p){ui.calm=new Date(ui.calm.getFullYear(),ui.calm.getMonth(),ui.calm.getDate()+(+p));render()},cm:function(p){ui.calm=new Date(ui.calm.getFullYear(),ui.calm.getMonth()+(+p),1);render()},
+cv:function(){ui.wk=!ui.wk;render()},cd:function(p){ui.cday=(ui.cday===p?null:p);render()},cw:function(p){ui.calm=new Date(ui.calm.getFullYear(),ui.calm.getMonth(),ui.calm.getDate()+(+p));render()},cm:function(p){ui.calm=new Date(ui.calm.getFullYear(),ui.calm.getMonth()+(+p),1);render()},
 azk:function(p){ui.azk=p;render()},
 az:function(p){var a=p.split('|'),c=a[0],i=+a[1],set=azSet(c),need=set[i][1]||1,d=today();S.az[d]=S.az[d]||{};var k=c+'|'+i,n=S.az[d][k]||0;S.az[d][k]=n>=need?0:n+1;save();render()},
 wp:function(p){var w=S.wird;w.page=Math.max(1,Math.min(w.total,w.page+(+p)));w.juz=Math.min(30,Math.floor((w.page-1)/20.2)+1);save();render()},
